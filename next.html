@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love You Always ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --dark-pink: #ff4d6d;
+        --bg-gradient: linear-gradient(135deg, #fce3f0 0%, #d8e6ff 100%);
+    }
+
+    body, html {
+        margin: 0; padding: 0;
+        height: 100%; width: 100%;
+        font-family: 'Quicksand', sans-serif;
+        background: var(--bg-gradient);
+        overflow: hidden;
+    }
+
+    #petals {
+        position: fixed; width: 100%; height: 100%;
+        pointer-events: none; z-index: 1;
+    }
+
+    section {
+        display: none; height: 100vh; width: 100vw;
+        justify-content: center; align-items: center;
+        position: absolute;
+    }
+
+    section.active { display: flex; }
+
+    /* BUKU */
+    .book-container {
+        position: relative; width: 320px; height: 420px;
+        perspective: 1500px; z-index: 10;
+    }
+
+    .cover {
+        position: absolute; width: 100%; height: 100%;
+        background: var(--dark-pink); border-radius: 15px;
+        display: flex; flex-direction: column; justify-content: center;
+        align-items: center; color: white;
+        box-shadow: 15px 15px 50px rgba(0,0,0,0.2);
+        transform-origin: left; transition: transform 1.2s ease;
+        z-index: 100; cursor: pointer;
+    }
+
+    .cover.open { transform: rotateY(-160deg); }
+
+    .page-content {
+        position: absolute; width: 100%; height: 100%;
+        background: #fffaf0; border-radius: 15px; padding: 30px;
+        box-sizing: border-box; text-align: center;
+        display: flex; flex-direction: column; justify-content: center;
+        box-shadow: 5px 5px 20px rgba(0,0,0,0.1);
+    }
+
+    /* GALERI POLAROID */
+    .gallery-container {
+        position: relative; width: 100%; height: 100%;
+        display: flex; justify-content: center; align-items: center;
+        overflow: hidden;
+    }
+
+    .polaroid {
+        position: absolute;
+        background: white;
+        padding: 10px 10px 25px 10px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: transform 0.5s ease;
+        cursor: pointer;
+        animation: floatAnim 6s ease-in-out infinite alternate;
+    }
+
+    .polaroid img {
+        width: 130px; height: 130px;
+        object-fit: cover; pointer-events: none;
+        background: #eee; /* Loading placeholder */
+    }
+
+    @keyframes floatAnim {
+        from { transform: translate(0, 0) rotate(var(--rot)); }
+        to { transform: translate(var(--mx), var(--my)) rotate(var(--rrot)); }
+    }
+
+    .center-text {
+        position: relative;
+        font-family: 'Dancing Script', cursive;
+        font-size: 5rem;
+        color: var(--dark-pink);
+        text-shadow: 4px 4px 0px white, 0px 0px 20px rgba(255, 77, 109, 0.4);
+        z-index: 999;
+        pointer-events: none;
+        text-align: center;
+        animation: heartBeat 2s infinite ease-in-out;
+    }
+
+    @keyframes heartBeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .btn {
+        background: var(--dark-pink); color: white;
+        border: none; padding: 12px 25px; border-radius: 25px;
+        font-weight: bold; cursor: pointer; margin-top: 20px;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="petals"></div>
+
+<section id="section1" class="active">
+    <div class="book-container">
+        <div class="cover" id="cover" onclick="openBook()">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2rem;">For My Love ❤️</h2>
+            <p style="font-size: 0.8rem;">Klik untuk membuka</p>
+        </div>
+        <div class="page-content">
+            <div id="text-display" style="font-weight: 600; color: #444; font-size: 0.9rem; line-height: 1.5;"></div>
+            <button class="btn" id="nextBtn" style="display:none;" onclick="handleStep()"></button>
+        </div>
+    </div>
+</section>
+
+<section id="section2">
+    <div class="gallery-container" id="gallery">
+        <div class="center-text">I Love You ❤️</div>
+    </div>
+</section>
+
+<script>
+    const music = document.getElementById('bgMusic');
+
+    const messages = [
+        "Sayang... baby kat sini nak mintak maaf dari hujung rambut sampai hujung kaki",
+        "Baby sumpah tak boleh tinggalkan sayang please i don't want to let you go sayang",
+        "Remember our promise? don't break our relay and don't leave each other kan? ingat tak",
+        "soo please kite kan nak relay sampaii bile bile kan kite kan dah janji sayangg",
+        "baby tak mampu sayang tengok sayang dengan orang lain sumpah i love you soo much more than myself",
+        "lamekan baby tak buat bende ni yeah only this for you sayang",
+        "please sayang give me one more chance to be better for you sayangg i fix my attitude for you sayang",
+        "yeah i'm sorry cause baby kuat jeles, overthinking everything mesti sayang rimaskan?",
+        "sorryyy sayangg for being too childish sayangg i will fix it please give me one more chance i will be the best for you and our relay",
+        "please sayang please i'm begging you sayang please don't leave me sayangg",
+        "let's fix our relay together sayangg pleaseeeeeeeeeee",
+        "sayangggg kan dah cakap lepas spm kite back to normal kan?? sayang dahhh janji dengan baby kann?",
+        "our pinky promisee?? do you remember it??.........",
+        "pleasee sayangg pleaseee i wouldd do anythingg to make you stay sayangg",
+        "pleaseee sayangg be with mee foreverrr.....",
+        "pleaseee sayangggg i misss old us sayanggg pleasee",
+        "please i loveee you soo muchhh sayanggg pleaseee",
+        "dont leavee meeeee",
+        "tengoklahh kenangann kitee kitee ni i miss sooo muchh"
+    ];
+
+    /** * PENTING: Jika gambar ada di folder, tambahkan nama folder di depannya.
+     * Contoh: "folder_gambar/p1.jpg"
+     * Pastikan nama file (p1.jpg, P1.JPG) persis sama besarnya.
+     */
+    const photos = [
+        "p1.jpg", "p2.jpg", "p3.jpg", "p4.jpg",
+        "p5.jpg", "p6.jpg", "p7.jpg", "p8.jpg",
+        "p9.jpg", "p10.jpg", "p11.jpg", "p12.jpg"
+    ];
+
+    let msgIndex = 0;
+
+    function openBook() {
+        document.getElementById('cover').classList.add('open');
+        music.play().catch(e => console.log("Audio play deferred"));
+        setTimeout(typeWriter, 1000);
+    }
+
+    function typeWriter() {
+        let text = messages[msgIndex];
+        let i = 0;
+        const display = document.getElementById('text-display');
+        const btn = document.getElementById('nextBtn');
+        display.innerHTML = "";
+        btn.style.display = "none";
+
+        function typing() {
+            if (i < text.length) {
+                display.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, 45);
+            } else {
+                btn.style.display = "inline-block";
+                btn.innerHTML = msgIndex === messages.length - 1 ? "Peluk Aku 🤗" : "Lanjut ➜";
+            }
+        }
+        typing();
+    }
+
+    function handleStep() {
+        music.play(); 
+        if (msgIndex < messages.length - 1) {
+            msgIndex++;
+            typeWriter();
+        } else {
+            showGallery();
+        }
+    }
+
+    function showGallery() {
+        document.getElementById('section1').classList.remove('active');
+        document.getElementById('section2').classList.add('active');
+        const gallery = document.getElementById('gallery');
+        
+        photos.forEach((src) => {
+            const pol = document.createElement('div');
+            pol.className = 'polaroid';
+            const x = (Math.random() - 0.5) * 80;
+            const y = (Math.random() - 0.5) * 80;
+            const rot = (Math.random() - 0.5) * 40;
+            const rrot = rot + (Math.random() - 0.5) * 20;
+            const posX = (Math.random() - 0.5) * (window.innerWidth * 0.7);
+            const posY = (Math.random() - 0.5) * (window.innerHeight * 0.7);
+
+            pol.style.setProperty('--mx', `${x}px`);
+            pol.style.setProperty('--my', `${y}px`);
+            pol.style.setProperty('--rot', `${rot}deg`);
+            pol.style.setProperty('--rrot', `${rrot}deg`);
+            pol.style.left = `calc(50% + ${posX}px)`;
+            pol.style.top = `calc(50% + ${posY}px)`;
+            pol.style.animationDuration = (Math.random() * 3 + 4) + 's';
+
+            pol.innerHTML = `<img src="${src}" alt="love" onerror="this.src='https://via.placeholder.com/130?text=Gambar+Hilang'">`;
+            pol.onclick = () => { pol.style.zIndex = parseInt(pol.style.zIndex || 5) + 1; };
+            gallery.appendChild(pol);
+        });
+    }
+
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.innerHTML = "❤️";
+        petal.style.position = "absolute";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.fontSize = (Math.random() * 20 + 10) + "px";
+        petal.style.color = "#ff4d6d";
+        petal.style.animation = `fall ${Math.random() * 3 + 3}s linear forwards`;
+        document.getElementById('petals').appendChild(petal);
+        setTimeout(() => petal.remove(), 5000);
+    }
+    setInterval(createPetal, 300);
+</script>
+</body>
+</html>
